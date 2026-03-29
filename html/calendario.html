@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma@1.0.4/css/bulma.min.css">
+    <title>Document</title>
+</head>
+<body>
+    <section class="section">
+        <div class="container">
+            <h1 class="title">Calendario</h1>
+            <div class="field">
+                <label class="label">Año</label>
+                <div class="control">
+                    <input class="input" type="number" id="year" value="2026">
+                </div>
+            </div>
+            <div class="field">
+                <label class="label">Mes</label>
+                <div class="control">
+                    <div class="select">
+                        <select id="month">
+                            <option value="0">Enero</option>
+                            <option value="1">Febrero</option>
+                            <option value="2">Marzo</option>
+                            <option value="3">Abril</option>
+                            <option value="4">Mayo</option>
+                            <option value="5">Junio</option>
+                            <option value="6">Julio</option>
+                            <option value="7">Agosto</option>
+                            <option value="8">Septiembre</option>
+                            <option value="9">Octubre</option>
+                            <option value="10">Noviembre</option>
+                            <option value="11">Diciembre</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+            <button class="button is-primary">onclick="generarCalendario()">Generar</button>
+            <br>
+            <table class="table is-borderer is-striped is-fullwidth" id="calendar">
+                <thead>
+                    <tr>
+                        <th>Lunes</th>
+                        <th>Martes</th>
+                        <th>Miercoles</th>
+                        <th>Jueves</th>
+                        <th>Viernes</th>
+                        <th>Sabado</th>
+                        <th>Domingo</th>
+                    </tr>
+                </thead>
+                <tbody></tbody>
+            </table>
+        </div>
+    </section>
+
+    <script>
+        function generarCalendaripo(){
+            let year= generar.getElementByid(year).value;
+            let month= generar.getElementByid(month).value;
+            let firstDay= new Date(year, month, 1).getDay();
+            let date=1;
+            let row= document.createElement("tr");
+        }
+    </script>
+</body>
+</html>
