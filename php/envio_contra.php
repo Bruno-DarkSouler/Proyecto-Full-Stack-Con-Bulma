@@ -10,7 +10,7 @@
     $alerta_mayusculas = true;
     $alerta_especiales = true;
 
-    if(strlen($datos["contra"]) < 8 ){
+    if(strlen($datos["contra"]) > 8 ){
         $alerta_caracteres = false;
     }
 
@@ -21,7 +21,7 @@
         }
     }
 
-    if(strtolower($datos["contra"]) == $datos["contra"]){
+    if(strtolower($datos["contra"]) != $datos["contra"]){
         $alerta_mayusculas = false;
     }
 
@@ -48,18 +48,27 @@
         $alerta_especiales = false;
     }
 
-    if(
-        $alerta_caracteres ||
-        $alerta_especiales ||
-        $alerta_mayusculas ||
-        $alerta_numero
-    ){
-        echo "Se ha producido un error";
-    }else{
-        
-        $resultado = consultaInsert($conexion, "INSERT INTO `contrasena`(`valor`) VALUES (?);", "s", [sha1($datos["contra"])]);
-    
-        echo $datos["contra"];
+    if($alerta_caracteres){
+        echo "La contraseña debe contener al menos 8 caracteres";
+        exit;
     }
+
+    if($alerta_especiales){
+        echo "La contraseña debe contener al menos un caracter especial";
+        exit;
+    }
+    
+    if($alerta_mayusculas){
+        echo "La contraseña debe contener al menos una letra mayúscula";
+        exit;
+    }
+
+    if($alerta_numero){
+        echo "La contraseña debe contener al menos un número";
+        exit;
+    }
+
+    $resultado = consultaInsert($conexion, "INSERT INTO `contrasena`(`valor`) VALUES (?);", "s", [sha1($datos["contra"])]);
+    echo "Los datos se han enviado correctamente";
 
 ?>

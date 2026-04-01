@@ -62,3 +62,22 @@ boton_enviar.onclick = () => {
         }
     }
 }
+
+
+
+
+
+let boton_reporte = document.getElementById("boton_reporte");
+
+boton_reporte.onclick = () => {
+    const consulta = new XMLHttpRequest();
+
+    consulta.open("POST", "./php/reporte_previo.php");
+    consulta.setRequestHeader("Content-type", "application/x-www-form-urlencoded");
+    consulta.send(localStorage.getItem("registros"));
+
+    consulta.onload = () => {
+        console.log("JAJAJAJAJAJJAJAJAAJJ    " + consulta.responseText);
+        window.location = "./php/generar_reporte.php";
+    }
+}
